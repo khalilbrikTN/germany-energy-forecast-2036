@@ -5,7 +5,7 @@ How much final energy will Germany use each year from 2027 to 2036? We answer wi
 1. **Constant use:** each person keeps using the 2025 amount (2,107.58 kgoe per person).
 2. **Efficiency:** energy per person falls by 2% every year.
 
-Project 1 of the course Sustainable Systems Modelling (EMSSE), by Afomia and Mohamed Khalil Brik. All data come from Eurostat.
+Project 1 of the course Sustainable Systems Modelling (EMSSE), by Afomia Mulugeta and Mohamed Khalil Brik. All data come from Eurostat.
 
 ![Energy in the two scenarios](figures/fig12_energy_scenarios.png)
 
@@ -45,7 +45,7 @@ The notebook also covers natural and forced responses, stability and equilibrium
 | [`figures/`](figures/) | Figures (PNG) |
 | [`results/`](results/) | `forecast.csv` (yearly population and energy), `summary.csv` (key numbers) |
 | [`slides/`](slides/) | Beamer presentation ([`main.pdf`](slides/main.pdf)) and the files the notebook generates for it |
-| [`docs/`](docs/) | Project brief and an earlier draft of the presentation |
+| [`docs/`](docs/) | Project brief, speaker script, and an earlier draft of the presentation |
 
 ## Reproduce
 

@@ -15,7 +15,7 @@
 \input{results.tex}
 
 % ---------------------------------------------------------------- people
-\newcommand{\speakerA}{Afomia}
+\newcommand{\speakerA}{Afomia Mulugeta}
 \newcommand{\speakerB}{Mohamed Khalil Brik}
 \newcommand{\course}{Sustainable Systems Modelling}
 \newcommand{\professor}{Prof.\ Cecilia Pasquale}
@@ -170,7 +170,7 @@
 \toprule
 01 & Age-class model with external input & 10 states (5 ages $\times$ 2 sexes), rates 2015--2019, migration $u$ & \pageref{f:states}--\pageref{f:output} \\
 02 & Natural and forced responses & free evolution $A^k x(0)$ against the part driven by migration & \pageref{f:responses} \\
-03 & Stability & eigenvalues, time constants, equilibrium & \pageref{f:eig}--\pageref{f:eq} \\
+03 & Stability of the natural system & characteristic polynomial, its roots, unit-circle test, equilibrium & \pageref{f:poly}--\pageref{f:eq} \\
 04 & Check against data & one-step validation on 2020--2024 & \pageref{f:valid} \\
 05 & Structural properties & positivity, reachability, observability, transfer function & \pageref{f:struct}--\pageref{f:tf} \\
 06 & Constant use vs efficiency & the two energy scenarios and their sensitivity & \pageref{f:energy}--\pageref{f:sens} \\
@@ -238,47 +238,72 @@ proj\_23np & EUROPOP2023 projection, for comparison & 2025--2037 \\
 
 % ======================================================================= model
 \section{Population model}
-\begin{frame}{Ten states: five age classes for women and for men}
+\begin{frame}{System overview: Germany's population model}
 \label{f:states}
-\framesubtitle{One step is one year. Survivors stay in their class or move up; women aged 15--49 have babies.}
-\begin{columns}[c, onlytextwidth]
-\column{0.74\textwidth}
+\framesubtitle{Ten age-sex groups update each year through survival, ageing, births and net migration.}
+\begin{columns}[T, onlytextwidth]
+\column{0.32\textwidth}
+\colhead{State vector $x(k)$}
+{\scriptsize
+$x(k)=\begin{bmatrix}x_F(k)\\x_M(k)\end{bmatrix}\in\mathbb{R}^{10}$. $x_F$ and $x_M$ give the counts for each sex in five classes: 0--14, 15--24, 25--49, 50--64 and 65+ (open class).}
+\column{0.34\textwidth}
+\colhead{One-year update}
+{\small\[
+x(k+1)=A\,x(k)+B\,u(k)
+\]}
+{\scriptsize $A$: survival, ageing and births. $u(k)$: net migrants per year; $B$: their age-sex profile.}
+\column{0.30\textwidth}
+\colhead{What $A$ contains}
+{\small\[
+A=\begin{bmatrix}T_F+L&0\\H&T_M\end{bmatrix}
+\]}
+{\scriptsize $T_F,T_M$: survival and ageing. $L,H$: newborn girls and boys from women aged 15--49.}
+\end{columns}
+\vspace{2pt}
+\begin{center}
 \begin{tikzpicture}[
-  box/.style={draw=accent, fill=soft, rounded corners=2pt, minimum width=1.22cm, minimum height=0.58cm, font=\scriptsize\bfseries, text=navy},
+  agebox/.style={rounded corners=2pt, minimum width=1.42cm, minimum height=0.46cm, font=\scriptsize\bfseries, text=navy},
+  age1/.style={agebox, draw=accent, fill=accent!8},
+  age2/.style={agebox, draw=teal, fill=teal!8},
+  age3/.style={agebox, draw=orange, fill=orange!8},
+  age4/.style={agebox, draw=sky, fill=sky!10},
+  age5/.style={agebox, draw=navy, fill=navy!7},
   flow/.style={-{Latex[length=1.4mm]}, accent, line width=0.7pt},
   birth/.style={-{Latex[length=1.4mm]}, teal, line width=0.8pt},
   mig/.style={-{Latex[length=1.2mm]}, orange, line width=0.6pt},
   lab/.style={font=\fontsize{6}{7}\selectfont, text=muted}]
-  \foreach \i/\a in {1/0--14, 2/15--24, 3/25--49, 4/50--64, 5/65+} {
-    \node[box] (F\i) at ({2.05*(\i-1)}, 0) {\a};
-    \node[box] (M\i) at ({2.05*(\i-1)}, -2.4) {\a};
-    \draw[mig] ($(F\i.north)+(0,0.38)$) -- (F\i.north);
-    \draw[mig] ($(M\i.south)+(0,-0.38)$) -- (M\i.south);
+  \node[age1] (F1) at (1.35,0) {0--14};
+  \node[age2] (F2) at (3.8,0) {15--24};
+  \node[age3] (F3) at (6.25,0) {25--49};
+  \node[age4] (F4) at (8.7,0) {50--64};
+  \node[age5] (F5) at (11.15,0) {65+};
+  \node[age1] (M1) at (1.35,-1.35) {0--14};
+  \node[age2] (M2) at (3.8,-1.35) {15--24};
+  \node[age3] (M3) at (6.25,-1.35) {25--49};
+  \node[age4] (M4) at (8.7,-1.35) {50--64};
+  \node[age5] (M5) at (11.15,-1.35) {65+};
+  \node[anchor=east, font=\scriptsize\bfseries, text=navy] at (0.55,0) {Women};
+  \node[anchor=east, font=\scriptsize\bfseries, text=navy] at (0.55,-1.35) {Men};
+  \foreach \i in {1,...,5} {
+    \draw[mig] ($(F\i.north)+(0,0.3)$) -- (F\i.north);
+    \draw[mig] ($(M\i.south)+(0,-0.3)$) -- (M\i.south);
   }
-  \node[anchor=east, font=\scriptsize\bfseries, text=navy] at ($(F1.west)+(-0.12,0)$) {Women};
-  \node[anchor=east, font=\scriptsize\bfseries, text=navy] at ($(M1.west)+(-0.12,0)$) {Men};
-  \foreach \i/\j/\w in {1/2/15, 2/3/10, 3/4/25, 4/5/15} {
-    \draw[flow] (F\i) -- node[above=1pt, lab] {$s_\i/\w$} (F\j);
-    \draw[flow] (M\i) -- node[below=1pt, lab] {$s_\i/\w$} (M\j);
+  \foreach \i/\j in {1/2,2/3,3/4,4/5} {
+    \draw[flow] (F\i.east) -- node[above=1pt,lab] {$g_\i$} (F\j.west);
+    \draw[flow] (M\i.east) -- node[below=1pt,lab] {$g_\i$} (M\j.west);
   }
-  \node[draw=teal, fill=teal!8, rounded corners=2pt, font=\fontsize{6.5}{7}\selectfont\bfseries, text=teal, inner sep=3pt] (bi) at (3.075,-1.2) {births $f_2, f_3$};
+  \node[draw=teal, fill=teal!8, rounded corners=2pt, font=\fontsize{6.5}{7}\selectfont\bfseries, text=teal, inner sep=2.5pt] (bi) at (5.025,-0.675) {births $f_2, f_3$};
   \draw[birth] (F2.south) -- (F2.south |- bi.north);
   \draw[birth] (F3.south) -- (F3.south |- bi.north);
-  \draw[birth] ([yshift=2pt]bi.west) -- node[above, lab, text=teal] {$\varphi\, s^b_F$} ([yshift=2pt]bi.west -| F1.south) -- (F1.south);
-  \draw[birth] ([yshift=-2pt]bi.west) -- node[below, lab, text=teal] {$(1-\varphi)\, s^b_M$} ([yshift=-2pt, xshift=3mm]bi.west -| M1.north) -- ([xshift=3mm]M1.north);
-  \node[lab, text=orange, anchor=south] at ($(F3.north)+(0,0.38)$) {net migration $B\,u(k)$ enters every class};
-  \node[lab, anchor=north] at ($(F5.south)+(0,-0.03)$) {open class};
+  \draw[birth] ([yshift=3pt]bi.west) -- ([yshift=3pt]bi.west -| F1.south) -- (F1.south);
+  \draw[birth] ([yshift=-3pt]bi.west) -- ([yshift=-3pt,xshift=3mm]bi.west -| M1.north) -- ([xshift=3mm]M1.north);
+  \node[lab, text=teal, anchor=south] at ([yshift=3.5pt]bi.west -| 2.6,0) {girls};
+  \node[lab, text=teal, anchor=north] at ([yshift=-3.5pt]bi.west -| 2.6,0) {boys};
+  \node[lab, text=orange, anchor=south] at (6.25,0.55) {net migration $B\,u(k)$ enters every age-sex class};
+  \node[lab, anchor=west] at ($(F5.east)+(0.08,0)$) {open};
+  \node[lab, anchor=west] at ($(M5.east)+(0.08,0)$) {open};
 \end{tikzpicture}
-\column{0.24\textwidth}
-\small
-\[
-x(k) = \begin{bmatrix} x_F(k) \\ x_M(k) \end{bmatrix} \in \mathbb{R}^{10}
-\]
-{\footnotesize $x_F = (x_{F,1}, \dots, x_{F,5})$: women aged 0--14, \dots, 65+. Same for men.}\par\vspace{8pt}
-{\color{navy}$x(k+1) = A\,x(k)$\\ \hspace*{3.2em}$+\,B\,u(k)$}
-\end{columns}
-\vspace{8pt}
-\keybox{Unequal widths on purpose}{15--24 and 25--49 cover exactly Eurostat's reproductive ages, 15--49, so births come from two classes only.}
+\end{center}
 \end{frame}
 
 \begin{frame}{Rates are estimated from deaths, births and person-years}
@@ -425,7 +450,36 @@ C = \frac{e_0\,\one^\top (I + A)}{2\cdot 10^{6}}, \qquad D = \frac{e_0\,\one^\to
 
 % ======================================================================= stability
 \section{Stability}
-\begin{frame}{All eigenvalues lie inside the unit circle: asymptotically stable}
+\begin{frame}{The characteristic polynomial and its roots}
+\label{f:poly}
+\framesubtitle{Natural system: set $u(k) = 0$, so $x(k+1) = A\,x(k)$. Its modes are the roots of $\chi_A(\lambda) = \det(\lambda I - A)$.}
+\begin{columns}[T, onlytextwidth]
+\column{0.47\textwidth}
+\colhead{1. Use the block structure}
+{\small Men give no births, so the top right block of $A$ is zero:}
+\vspace{-4pt}
+{\small\[
+\chi_A(\lambda) = \det(\lambda I - A_F)\cdot\det(\lambda I - A_M)
+\]}
+\column{0.49\textwidth}
+\colhead{2. Split again inside each block}
+{\small $A_M$ is lower triangular, so its roots are its diagonal entries. Women 50--64 and 65+ give no births, so $A_F$ splits into the birth loop (ages 0--49) and two diagonal entries.}
+\end{columns}
+\vspace{4pt}
+\colhead{3. Solve the birth-loop cubic}
+\vspace{-6pt}
+{\small\[
+\chi_{\text{loop}}(\lambda) = \CubicPoly = 0
+\]}
+\vspace{-4pt}
+\colhead{4. All ten roots}
+\centering\scriptsize
+\renewcommand{\arraystretch}{1.1}
+\input{tab_roots.tex}\par\vspace{2pt}
+\raggedright\src{Expanding $\chi_A$ to degree 10 and solving it numerically is ill-conditioned: the computed roots are off by up to \NaiveRootErr.}
+\end{frame}
+
+\begin{frame}{All roots lie inside the unit circle: asymptotically stable}
 \label{f:eig}
 \framesubtitle{Discrete time: a mode $\lambda^k v$ dies out when $|\lambda| < 1$. Here $\max_i |\lambda_i| = \LamDom$.}
 \begin{columns}[c, onlytextwidth]
@@ -433,11 +487,12 @@ C = \frac{e_0\,\one^\top (I + A)}{2\cdot 10^{6}}, \qquad D = \frac{e_0\,\one^\to
 \centering
 \includegraphics[width=\linewidth]{figures/s_eigen.pdf}
 \column{0.39\textwidth}
+\keybox{Asymptotically stable}{All ten roots lie strictly inside the unit circle. Without migration the population decays to zero.}
+\vspace{4pt}
 \begin{itemize}\scriptsize
-  \item \textbf{Dominant} $\lambda_1 = \LamDom$, from the female birth loop: $-\LamLoss\%$ a year, $\tau = -1/\ln\lambda_1 \approx \TauDom$ years
+  \item \textbf{Dominant} $\lambda_1 = \LamDom$, the birth loop: $-\LamLoss\%$ a year, $\tau = -1/\ln\lambda_1 \approx \TauDom$ years
   \item \textbf{Complex pair}, $|\lambda| = \LamCplxMod$: a damped echo of large and small generations, $\tau \approx \TauCplx$ years
-  \item \textbf{Seven} eigenvalues are diagonal entries: $A$ is block triangular and classes without births do not feed back
-  \item \textbf{Policy:} the energy modes become $0.98\lambda$, so $\LamEff$ and $\tau \approx \TauEff$ years. The people do not change, their energy does
+  \item \textbf{Policy:} the energy modes become $0.98\lambda$ (squares), so $\LamEff$ and $\tau \approx \TauEff$ years. The people do not change, their energy does
 \end{itemize}
 \end{columns}
 \end{frame}

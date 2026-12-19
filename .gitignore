@@ -1,6 +1,9 @@
-# private exam preparation (kept local)
+# private exam preparation and course material (kept local)
 *study pack*.docx
 ~$*
+Course PDFs/
+Links.txt
+docs/project_report_*.docx
 
 # Python / Jupyter
 __pycache__/
