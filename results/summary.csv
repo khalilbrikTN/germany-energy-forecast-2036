@@ -1,0 +1,14 @@
+,value
+Population 1 Jan 2025,"83,577,140"
+Net migration u (2020-24 mean),"669,366.8 per year"
+Energy per person e0 (2025),2107.58 kgoe
+Dominant eigenvalue / time constant,0.993588 / 155 years
+Population Jan 2036: natural / with migration,80.25 / 88.11 million (forced 7.86)
+"Energy 2027 / 2036, constant use",178.49 / 186.09 Mtoe
+"Energy 2036, -2% per year",149.01 Mtoe
+Saving 2027-2036,222.95 Mtoe (12.23%)
+"Energy 2036, constant use, u without 2022",180.55 Mtoe
+Equilibrium population / energy,175.34 million / 369.55 Mtoe
+Steady gain G(1),0.552 ktoe per migrant per year
+Rank R and O (exact / numerical),10 / 8 and 10 / 8
+Validation MAE all / without census step,no migration: 280k / 329k | constant migration (2015-19 mean): 301k / 252k | actual migration: 389k / 127k
