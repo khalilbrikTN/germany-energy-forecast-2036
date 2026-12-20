@@ -17,17 +17,17 @@ Use this to rehearse. Say it in your own words on the day, and make sure each of
 
 | Part | Speaker | Slides | Content | Words | Time |
 |---|---|---|---|---|---|
-| 1 | Khalil | 1 to 7 | Title, question, brief, data, starting point, model overview, rates | 625 | 4:48 |
-| 2 | Afomia | 8 to 11 | Matrix A, migration, output equation, responses | 313 | 2:24 |
-| 3 | Khalil | 12 to 16 | Stability in eight steps: baseline and alternative matrices, polynomial, roots, poles, classification | 513 | 3:57 |
-| 4 | Afomia | 17 to 25 | Validation, structural properties, transfer function, four scenarios, realism of 2%, sensitivity, sustainability, conclusions | 740 | 5:42 |
-| | | | **Khalil total / Afomia total** | | **8:45 / 8:06** |
+| 1 | Khalil | 1 to 6 | Title, question and the four scenarios, brief, data, starting point, model overview | 493 | 3:48 |
+| 2 | Afomia | 7 to 11 | Rates, matrix A, migration, output equation, responses | 423 | 3:15 |
+| 3 | Khalil | 12 to 16 | Stability in eight steps: baseline and alternative matrices, polynomial, roots, poles, classification | 563 | 4:20 |
+| 4 | Afomia | 17 to 23 | Validation, structural properties, four scenarios, why a 2% cut, sustainability, conclusions | 660 | 5:05 |
+| | | | **Khalil total / Afomia total** | | **8:07 / 8:20** |
 
 Times assume a calm 130 words a minute. Three handovers, each with one sentence that names the next speaker.
 
 ---
 
-## Part 1. Khalil, slides 1 to 7
+## Part 1. Khalil, slides 1 to 6
 
 ### Slide 1. Title
 
@@ -35,11 +35,11 @@ Good afternoon. I am Mohamed Khalil Brik, and this is Afomia Mulugeta. Our proje
 
 ### Slide 2. How much energy will Germany use from 2027 to 2036?
 
-Our question is: how much final energy will Germany use each year from 2027 to 2036? Two things drive the answer: how many people live in Germany, and how much energy each person uses. So we compare four scenarios with two switches. Migration is on or off, and the energy per person either stays at its 2025 level, about 2,108 kilograms of oil equivalent, or falls by 2% a year because of efficiency policies. Scenario 0, with no migration and constant use, is our baseline. Scenarios 0 and 1 have no migration, scenarios 2 and 3 have migration. Scenarios 1 and 3 have the efficiency policy.
+Our question is: how much final energy will Germany use each year from 2027 to 2036? Two things drive the answer: how many people live in Germany, and how much energy each person uses. So we use two switches, migration on or off and efficiency on or off, which gives four scenarios.
 
-We answer it in three steps. First we predict the people, with an age-class model where migration is the external input. Then we turn people into energy. Finally we compare the four scenarios: their energy, their stability and their sensitivity.
+Scenario 0 is our baseline: no migration, and each person keeps the 2025 use, about 2,108 kilograms of oil equivalent. It shows demography alone. Scenario 1 has no migration, but the use per person falls by 2% a year: efficiency alone. Scenario 2 adds 669 thousand net migrants a year with constant use: the effect of migration. Scenario 3 combines migration and the 2% yearly cut.
 
-We chose Germany because the data are detailed by single year of age, fertility is low, and migration changes a lot from year to year, so it is a real external input.
+We answer the question in three steps. First we predict the people, with an age-class model where migration is the external input. Then we turn people into energy. Finally we compare the four scenarios: their energy and their stability.
 
 ### Slide 3. The brief, step by step
 
@@ -63,21 +63,21 @@ Here is the whole model on one slide. The state has ten entries: five age classe
 
 So the model is: x of k plus one equals A x of k plus B u of k. The matrix A contains survival, ageing and births.
 
-### Slide 7. Rates from deaths, births and person-years
-
-To build A we need rates, estimated on 2015 to 2019. For survival, we divide deaths by person-years, the average of two January populations. This gives a death rate m, and survival is e to the minus m. We use the exponential because m is a rate, not a probability: with a constant risk, survival over one year is e to the minus m.
-
-For births, we divide the births in each class by the women in that class. Only two classes have babies: 15 to 24 and 25 to 49. 48.7% of the babies are girls, and newborns live half a year on average before the first of January.
-
-Afomia will now put these rates into the matrix A.
+Afomia will now explain how we estimate the rates.
 
 ---
 
-## Part 2. Afomia, slides 8 to 11
+## Part 2. Afomia, slides 7 to 11
+
+### Slide 7. Rates from deaths, births and person-years
+
+Thank you. To build A we need rates, estimated on 2015 to 2019. For survival, we divide deaths by person-years, the average of two January populations. This gives a death rate m, and survival is e to the minus m. We use the exponential because m is a rate, not a probability: with a constant risk, survival over one year is e to the minus m.
+
+For births, we divide the births in each class by the women in that class. Only two classes have babies: 15 to 24 and 25 to 49. 48.7% of the babies are girls, and newborns live half a year on average before the first of January.
 
 ### Slide 8. The matrix A
 
-Thank you. Here are the rates in one matrix. The top right block is zero, because in the model men do not produce births. So A is block lower triangular.
+Here are the rates in one matrix. The top right block is zero, because in the model men do not produce births. So A is block lower triangular.
 
 Each block T has the survivors who stay on the diagonal, d equals s times one minus one over w, and the survivors who move up just below it, g equals s over w. The blocks L and H add the newborn girls and boys in the first row.
 
@@ -123,7 +123,9 @@ Steps four and five: the roots and their absolute values. Seven roots of A are d
 
 ### Slide 15. Step 6: poles in the complex plane
 
-Step six: the poles in the complex plane, against the unit circle. The dominant pole, 0.9936, comes from the birth loop: the population loses 0.64% a year. The complex pair has modulus 0.9: a damped echo of large and small generations, which fades in about ten years. The squares are the poles of 0.98 A: efficiency moves every pole towards the origin. No pole lies on or outside the unit circle.
+Step six: the poles in the complex plane, against the unit circle. The blue dots are the poles of A, used by scenarios 0 and 2. The green squares are the poles of 0.98 A, used by scenarios 1 and 3. The poles do not depend on the input: migration enters through B u and only moves the equilibrium. That is why we see two sets of poles for four scenarios.
+
+What does it mean? Every pole is inside the unit circle, so all four scenarios are asymptotically stable. The pole closest to one, 0.9936, sets the slow decay: about 155 years. Efficiency pulls every pole towards the origin by the factor 0.98, so energy settles faster, in about 37.5 years.
 
 ### Slide 16. Steps 7 and 8: classify and interpret
 
@@ -135,7 +137,7 @@ Afomia will now check the model against real data.
 
 ---
 
-## Part 4. Afomia, slides 17 to 25
+## Part 4. Afomia, slides 17 to 23
 
 ### Slide 17. Validation
 
@@ -153,37 +155,31 @@ Reachability and observability: in exact arithmetic both matrices have rank ten.
 
 In words: one migration input with a fixed profile cannot steer ten classes, and total energy cannot reveal the age structure.
 
-### Slide 19. Transfer function
-
-The transfer function links migration to energy, from a zero initial state. Imagine one more migrant every year, forever. In the long run, energy rises by G of one: 0.552 kilotonnes a year, the energy of about 262 people, because migrants stay and have children. G of one exists because A is stable, but the right plot shows it takes centuries to get there.
-
-### Slide 20. The four scenarios
+### Slide 19. The four scenarios
 
 Now the energy in the four scenarios. Blue lines keep the use per person constant, green lines cut it by 2% a year. Solid lines have migration, dashed lines do not.
 
 In 2036, scenario 0, with no migration and constant use, reaches 168.7 Mtoe. Scenario 2 adds migration and reaches 186.1. The efficiency policy brings these down to 135.1 in scenario 1 and 149.0 in scenario 3. Over the ten years the policy saves 223 Mtoe with migration and 208 without, about 12% in both cases. Both efficiency scenarios end below both constant-use ones.
 
-### Slide 21. Is 2% a year realistic?
+### Slide 20. Why a 2% cut per year?
 
-From 2018 to 2025, Germany cut energy per person by 1.96% a year, close to 2%. But from 2010 to 2025 the pace was only 1.31%, and part of the recent fall came from the energy crisis and weak industry, not from policy. So 2% is possible, but ambitious: it needs the recent pace for eleven more years.
+Energy per person is not an output of our model. It is a scenario input, so we set it from the measured trend. Each bar is the average yearly change from a start year to 2025. The cut has accelerated: minus 0.67% a year since 1995, minus 1.31% since 2010, and minus 1.96% since 2018. So 2% matches the recent pace, about three times the long-run average: ambitious, but not extreme.
 
-### Slide 22. Sensitivity
+Single years swing a lot, from minus 6.1% to plus 6.9%, because of the weather, the economy and the 2022 crisis. That is why the scenarios use a smooth trend. Constant use and minus 2% a year are assumed paths, and real values will fluctuate around them.
 
-How much do our assumptions matter? Each cell is the energy in 2036 for one level of migration and one yearly cut, and the four boxes are our four scenarios. Going from no migration to one and a half times the mean changes the result by 26 Mtoe. Going from no cut to 3% changes it by 53. So efficiency matters more than migration. Energy is linear in migration, while the cut compounds over eleven years.
-
-### Slide 23. Sustainability
+### Slide 21. Sustainability
 
 What does this mean for sustainability? Migration adds 17 Mtoe in 2036: scenario 2 against scenario 0. The policy removes 37: scenario 3 against scenario 2, about twice as much. So energy can fall while the population grows: that is absolute decoupling. A cut of only 0.47% a year would be enough to keep scenario 2 at the 2025 level.
 
 Three caveats. Less energy is not automatically less CO2: that depends on the fuel mix. Cheaper energy services can bring back part of the use: the rebound effect. And industry and transport make up most of the average per person.
 
-### Slide 24. Conclusions
+### Slide 22. Conclusions
 
 To conclude, three points. First, the natural system is stable in all four scenarios: without migration, Germany shrinks to 80.25 million by 2036. Second, migration adds 7.86 million people and 17 Mtoe by 2036, but it is the most uncertain input. Third, a 2% yearly cut saves 223 Mtoe with migration and 208 without, and makes the energy modes faster.
 
 The model has limits: fixed rates, the same energy for every age, and constant migration. The next steps are to split energy by sector and add the fuel mix to estimate CO2. This is a comparison of scenarios, not a prediction.
 
-### Slide 25. Thank you
+### Slide 23. Thank you
 
 Thank you. We are happy to take your questions.
 
@@ -195,11 +191,11 @@ The person who presented the slide answers first. The other one adds if needed.
 
 | Topic | First answer |
 |---|---|
-| Data, census break, choice of years, rates, exp(-m) | Khalil |
-| Matrix A, one column, ageing with 1/w, conservation | Afomia |
+| Data, census break, choice of years | Khalil |
+| Rates, exp(-m), matrix A, one column, ageing with 1/w, conservation | Afomia |
 | Migration input, B, the negative entry, the 2022 spike | Afomia |
 | Output equation, C and D, what e0 contains | Afomia |
 | Stability steps: matrices, p_A(z), roots, poles, classification, equilibrium | Khalil |
 | Validation and the census step | Afomia |
-| Positivity, reachability, observability, transfer function | Afomia |
-| Four scenarios (energy), 2% assumption, sensitivity, sustainability | Afomia |
+| Positivity, reachability, observability (transfer function if asked) | Afomia |
+| Four scenarios (energy), why 2%, sustainability (sensitivity if asked) | Afomia |

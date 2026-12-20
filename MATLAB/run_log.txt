@@ -1,0 +1,136 @@
+ans = {}(1x0)
+
+1. DATA
+   Population January 2025: 83577140
+   Net migration 2015:   1273950
+   Net migration 2016:    529257
+   Net migration 2017:    383786
+   Net migration 2018:    380126
+   Net migration 2019:    337725
+   Net migration 2020:    262613
+   Net migration 2021:    342787
+   Net migration 2022:   1524408
+   Net migration 2023:    722752
+   Net migration 2024:    494274
+
+2. CALIBRATION
+   class     women s     men s
+   0-14    0.999702   0.999651
+   15-24   0.999833   0.999629
+   25-49   0.999311   0.998759
+   50-64   0.995975   0.992556
+   65+     0.958082   0.953041
+   births per woman: 15-24 0.022888, 25-49 0.052116
+   share of girls 0.487163, newborn survival 0.998489 (girls) 0.998228 (boys)
+
+3. MATRIX A
+ Columns 1 through 8:
+
+   0.9331   0.0111   0.0254        0        0        0        0        0
+   0.0667   0.8999        0        0        0        0        0        0
+        0   0.1000   0.9593        0        0        0        0        0
+        0        0   0.0400   0.9296        0        0        0        0
+        0        0        0   0.0664   0.9581        0        0        0
+        0   0.0117   0.0267        0        0   0.9330        0        0
+        0        0        0        0        0   0.0666   0.8997        0
+        0        0        0        0        0        0   0.1000   0.9588
+        0        0        0        0        0        0        0   0.0399
+        0        0        0        0        0        0        0        0
+
+ Columns 9 and 10:
+
+        0        0
+        0        0
+        0        0
+        0        0
+        0        0
+        0        0
+        0        0
+        0        0
+   0.9264        0
+   0.0662   0.9530
+   Column 3 (women 25-49): stay 0.959339, move up 0.039972, girls 0.025351, boys 0.026680, sum 1.05134
+
+4. MIGRATION
+   u = 669366.8 people per year
+
+5. RESPONSES, January 2036 (million)
+   natural 80.2507, forced 7.8555, total 88.1062
+
+6. ENERGY (Mtoe)
+   year  constant  efficiency  saving  no migration
+   2027    178.49    171.42     7.07    174.92
+   2028    179.39    168.84    10.55    174.36
+   2029    180.27    166.27    13.99    173.76
+   2030    181.13    163.73    17.40    173.13
+   2031    181.98    161.21    20.77    172.46
+   2032    182.82    158.71    24.11    171.76
+   2033    183.65    156.24    27.41    171.04
+   2034    184.47    153.80    30.67    170.29
+   2035    185.29    151.39    33.89    169.52
+   2036    186.09    149.01    37.08    168.73
+   total  1823.58   1600.63   222.95  (12.23% saved)
+
+7. EIGENVALUES
+   0.993588 +0.000000i   |lambda| = 0.993588
+   0.958808 +0.000000i   |lambda| = 0.958808
+   0.958082 +0.000000i   |lambda| = 0.958082
+   0.953041 +0.000000i   |lambda| = 0.953041
+   0.933007 +0.000000i   |lambda| = 0.933007
+   0.929577 +0.000000i   |lambda| = 0.929577
+   0.926386 +0.000000i   |lambda| = 0.926386
+   0.899328 +0.036482i   |lambda| = 0.900068
+   0.899328 -0.036482i   |lambda| = 0.900068
+   0.899666 +0.000000i   |lambda| = 0.899666
+   All inside the unit circle: asymptotically stable.
+   time constant: 155.5 years (population), 37.5 years (energy, 2% policy)
+   complex pair: period 155 years, time constant 9.5 years
+   surviving daughters per girl (R0): 0.730
+
+8. CONSERVATION
+   store: column sums 1.0 1.0, eigenvalues 0.7 1.0, total always 100.0
+   population: column sums of A from 0.9530 to 1.0513, so not conserved
+
+9. TRANSFER FUNCTION
+   G(1) = 0.5521 ktoe per extra person per year
+   same energy as 262 people
+   equilibrium: 175.34 million people, 369.55 Mtoe
+
+10. STRUCTURE
+   reachability:  numerical rank 8, exact rank 10
+   observability: numerical rank 8, exact rank 10
+   det(A) = 0.5094, not zero, so A is invertible
+   hidden change of up to 1 million people per group changes energy by 1.3e-15 Mtoe
+
+11. VALIDATION, error in people (prediction minus count)
+   January 2021: no migration  -169284, average migration   411685, real migration    93329
+   January 2022: no migration  -277085, average migration   303884, real migration    65702
+   January 2023: no migration   -86424, average migration   494545, real migration  1437984
+   January 2024: no migration  -540530, average migration    40439, real migration   182222
+   January 2025: no migration  -327789, average migration   253180, real migration   166485
+   mean absolute error, all 5 steps:      280222, 300746, 389144
+   mean absolute error, without Jan 2023: 328672, 252297, 126935
+   unexplained change in 2022: -1315509 people (new census)
+
+12. SENSITIVITY, 2036 energy (Mtoe)
+   migration x 0.0: 168.73
+   migration x 0.5: 177.41
+   migration x 1.0: 186.09
+   migration x 1.5: 194.77
+   reduction 0%: 186.09
+   reduction 1%: 166.62
+   reduction 2%: 149.01
+   reduction 3%: 133.11
+
+13. SUSTAINABILITY
+   2030: constant 2107 TWh, 2% scenario 1904 TWh, legal limit 1867 TWh
+   cut needed to reach the limit: 2.39% per person per year
+   observed cut 2018-2025: 1.96% per year
+
+15. FIGURES
+error: no graphics toolkits are available!
+error: called from
+    figure at line 96 column 5
+    new_figure at line 3 column 3
+    make_figures at line 7 column 1
+    main_germany_energy at line 280 column 1
