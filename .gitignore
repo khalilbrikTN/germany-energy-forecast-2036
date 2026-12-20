@@ -25,3 +25,14 @@ slides/*.fdb_latexmk
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# old copies and earlier implementations (kept local only)
+MATLAB/
+Model check (Python)/
+*(copy 19 Dec)*
+slides/main_updated.*
+slides/figures/s_conservation.pdf
+slides/figures/s_longrun.pdf
+slides/figures/s_percapita.pdf
+slides/figures/s_sensitivity.pdf
+slides/figures/s_step.pdf
