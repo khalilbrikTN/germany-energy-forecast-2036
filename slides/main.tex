@@ -110,9 +110,7 @@
     \draw[sky, line width=1.6pt] (0,2.3) .. controls (1.5,2.55) and (3,3.1) .. (4.5,3.55);
     \draw[teal!55!sky, line width=1.6pt] (0,2.3) .. controls (1.5,1.95) and (3,1.3) .. (4.5,0.9);
     \fill[white] (0,2.3) circle (2.6pt);
-    \node[font=\scriptsize\bfseries, text=sky, anchor=west] at (4.55,3.55) {186};
-    \node[font=\scriptsize\bfseries, text=teal!55!sky, anchor=west] at (4.55,0.9) {149};
-    \node[font=\tiny, text=white, opacity=0.75, anchor=north west] at (0,-0.08) {Mtoe, 2025 \(\rightarrow\) 2036};
+    \node[font=\tiny, text=white, opacity=0.75, anchor=north west] at (0,-0.08) {scenarios, 2025 \(\rightarrow\) 2036};
   \end{scope}
   \node[anchor=north west, text=sky, font=\small\bfseries] at ($(current page.north west)+(0.9,-0.75)$) {\course\ \textperiodcentered\ Project 1};
   \node[anchor=south west, text width=9.2cm, text=white, font=\fontsize{21}{25}\selectfont\bfseries, align=left]
@@ -132,32 +130,31 @@
 \framesubtitle{Energy = number of people $\times$ energy per person. Most of the work is predicting the people.}
 \begin{columns}[T, onlytextwidth]
 \column{0.55\textwidth}
-\colhead{The question}
-\begin{itemize}\small
-  \item Final energy consumption of Germany, each year 2027--2036
-  \item \textbf{Scenario 1:} each person keeps the 2025 use, $e_0 = \Ezero$ kgoe
-  \item \textbf{Scenario 2:} efficiency policies cut use per person by 2\% a year
-\end{itemize}
-\vspace{3pt}
+\colhead{Four scenarios, two switches}
+{\small Final energy of Germany each year 2027--2036. Migration is on or off; energy per person stays at the 2025 level ($e_0 = \Ezero$ kgoe) or falls by 2\% a year.}\par\vspace{6pt}
+{\small\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}l c c@{}}
+\toprule
+ & \textbf{Constant use} & \textbf{$-2\%$ a year} \\
+\midrule
+\textbf{No migration}, $u = 0$ & {\color{accent}\bfseries S0}\,{\scriptsize (baseline)} & {\color{teal}\bfseries S1} \\
+\textbf{Migration}, $u = \Uk$k/yr & {\color{accent}\bfseries S2} & {\color{teal}\bfseries S3} \\
+\bottomrule
+\end{tabular}}
+\column{0.4\textwidth}
+\colhead{How we answer it}
+\begin{enumerate}\small
+  \item[\color{accent}\bfseries 1] \textbf{Predict the people}, with migration as input: $x(k+1) = A\,x(k) + B\,u(k)$
+  \item[\color{accent}\bfseries 2] \textbf{Turn people into energy}: $E(k) = e(k) \times$ population
+  \item[\color{accent}\bfseries 3] \textbf{Compare the four scenarios}: energy, stability, sensitivity
+\end{enumerate}
+\vspace{2pt}
 \colhead{Why Germany}
-\begin{itemize}\small
+\begin{itemize}\scriptsize
   \item Detailed Eurostat data by single year of age and sex
   \item Low fertility: without migration the population shrinks
   \item Migration swings strongly (2015, 2022): a real external input
 \end{itemize}
-\column{0.4\textwidth}
-\colhead{The answer, in four numbers}
-\vspace{2pt}
-\begin{columns}[T, onlytextwidth]
-\column{0.5\linewidth}
-\stat[navy]{\PopZeroM\,M}{people on 1 January 2025}\par\vspace{7pt}
-\stat[accent]{\EconstLast}{Mtoe in 2036, constant use}
-\column{0.5\linewidth}
-\stat[orange]{+\PopForced\,M}{people added by migration by 2036}\par\vspace{7pt}
-\stat[teal]{\EeffLast}{Mtoe in 2036, $-2\%$ a year}
-\end{columns}
-\vspace{8pt}
-\keybox{Saving 2027--2036}{\Saving\ Mtoe, \SavingPct\% of the constant-use path}
 \end{columns}
 \end{frame}
 
@@ -170,10 +167,10 @@
 \toprule
 01 & Age-class model with external input & 10 states (5 ages $\times$ 2 sexes), rates 2015--2019, migration $u$ & \pageref{f:states}--\pageref{f:output} \\
 02 & Natural and forced responses & free evolution $A^k x(0)$ against the part driven by migration & \pageref{f:responses} \\
-03 & Stability of the natural system & characteristic polynomial, its roots, unit-circle test, equilibrium & \pageref{f:poly}--\pageref{f:eq} \\
+03 & Stability of the four scenarios & baseline and alternative matrices, $p_A(z)$, roots, poles, classification & \pageref{f:poly}--\pageref{f:eq} \\
 04 & Check against data & one-step validation on 2020--2024 & \pageref{f:valid} \\
 05 & Structural properties & positivity, reachability, observability, transfer function & \pageref{f:struct}--\pageref{f:tf} \\
-06 & Constant use vs efficiency & the two energy scenarios and their sensitivity & \pageref{f:energy}--\pageref{f:sens} \\
+06 & Energy in the four scenarios & energy paths, realism of the 2\% cut, sensitivity & \pageref{f:energy}--\pageref{f:sens} \\
 07 & Implications for sustainability & decoupling, feasibility, limits & \pageref{f:sust}--\pageref{f:concl} \\
 \bottomrule
 \end{tabularx}
@@ -355,40 +352,6 @@ L_{1i} = \varphi\, s^b_F f_i, \qquad H_{1i} = (1-\varphi)\, s^b_M f_i
 \end{columns}
 \end{frame}
 
-\begin{frame}{Reading one column: what happens to a woman aged 25--49}
-\framesubtitle{A column says where one person of a class goes, and whom she adds, in one year}
-\centering
-\begin{tikzpicture}[
-  hub/.style={fill=navy, text=white, rounded corners=3pt, font=\small\bfseries, align=center, inner sep=6pt}]
-  \node[hub] (h) at (0,0) {one woman\\ aged 25--49\\[1pt] {\normalfont\scriptsize $s_3 = \SthreeF$}};
-  \node[out=accent] (st) at (4.5,0.9) {\textbf{stays in 25--49}\\ $s_3\cdot\tfrac{24}{25} = \mathbf{\AthreeThree}$};
-  \node[out=accent] (up) at (4.5,-0.9) {\textbf{moves to 50--64}\\ $s_3/25 = \mathbf{\AfourThree}$};
-  \node[out=teal] (g) at (-4.5,0.9) {\textbf{baby girl (women 0--14)}\\ $\varphi\, s^b_F f_3 = \mathbf{\AoneThree}$};
-  \node[out=teal] (b) at (-4.5,-0.9) {\textbf{baby boy (men 0--14)}\\ $(1-\varphi)\, s^b_M f_3 = \mathbf{\AsixThree}$};
-  \draw[arr=accent] (h.east) -- (st.west); \draw[arr=accent] (h.east) -- (up.west);
-  \draw[arr=teal] (h.west) -- (g.east); \draw[arr=teal] (h.west) -- (b.east);
-\end{tikzpicture}
-\par\vspace{12pt}
-\begin{columns}[T, onlytextwidth]
-\column{0.48\textwidth}
-\keybox{Column sum $= \ColSumThree$}{More than 1: births add people. For women 65+ the sum is $\ColSumFive$: deaths remove people.}
-\column{0.48\textwidth}
-\keybox{Ageing with $1/w$}{Assumes ages are spread evenly inside the class. The time spent in a class becomes geometric, not fixed.}
-\end{columns}
-\end{frame}
-
-\begin{frame}{Population is not a conserved quantity}
-\framesubtitle{A lossless system has $\one^\top Q = \one^\top$, so its total never changes. Our $A$ does not.}
-\centering
-\includegraphics[width=0.92\textwidth]{figures/s_conservation.pdf}\par\vspace{4pt}
-\begin{columns}[T, onlytextwidth]
-\column{0.48\textwidth}
-\small Two energy stores, $Q = \left[\begin{smallmatrix}0.9 & 0.2\\ 0.1 & 0.8\end{smallmatrix}\right]$. Columns sum to 1, eigenvalues 1 and 0.7: stable, \textbf{not} asymptotically stable. The total stays at 100 kWh.
-\column{0.48\textwidth}
-\small Population: $\one^\top x(k+1) - \one^\top x(k) = \one^\top (A - I)\,x(k) + \one^\top B\,u(k)$. Births, deaths and migration change the total every year.
-\end{columns}
-\end{frame}
-
 \begin{frame}{Net migration enters as the external input $u(k)$}
 \framesubtitle{$B$ is the age and sex profile (it sums to 1). $u$ is the number of net migrants per year.}
 \begin{columns}[c, onlytextwidth]
@@ -397,13 +360,11 @@ L_{1i} = \varphi\, s^b_F f_i, \qquad H_{1i} = (1-\varphi)\, s^b_M f_i
 \includegraphics[width=\linewidth]{figures/s_migration.pdf}
 \column{0.46\textwidth}
 \begin{itemize}\small
-  \item Baseline: $u = \Umig$ a year, the 2020--2024 mean
+  \item With migration (S2, S3): $u = \Umig$ a year, the 2020--2024 mean
   \item 2022 (war in Ukraine): \NetTwentyTwo\ million. Without 2022 the mean is \UnoWar
   \item $B$: net flows 2020--2024 by age and sex, mostly of working age
   \item One entry of $B$ is negative: men 65+, $-\BmOld$ a year
 \end{itemize}
-\vspace{4pt}
-\keybox{A scenario, not a forecast}{A constant $u$ is the most uncertain assumption. The validation and the sensitivity analysis test it.}
 \end{columns}
 \end{frame}
 
@@ -450,71 +411,106 @@ C = \frac{e_0\,\one^\top (I + A)}{2\cdot 10^{6}}, \qquad D = \frac{e_0\,\one^\to
 
 % ======================================================================= stability
 \section{Stability}
-\begin{frame}{The characteristic polynomial and its roots}
+\begin{frame}{Steps 1--2. Baseline and alternative matrices}
 \label{f:poly}
-\framesubtitle{Natural system: set $u(k) = 0$, so $x(k+1) = A\,x(k)$. Its modes are the roots of $\chi_A(\lambda) = \det(\lambda I - A)$.}
+\framesubtitle{Four scenarios, two state matrices: migration adds an input, efficiency scales the matrix}
+\begin{columns}[T, onlytextwidth]
+\column{0.6\textwidth}
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.45}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l l l@{}}
+\toprule
+ & Model & State matrix \\
+\midrule
+\textbf{S0}, baseline & $x(k+1) = A\,x(k)$ & $A$ \\
+\textbf{S1} & $z(k+1) = 0.98A\,z(k)$ & $A_1 = 0.98A$ \\
+\textbf{S2} & $x(k+1) = A\,x(k) + B\,u$ & $A$ \\
+\textbf{S3} & $z(k+1) = 0.98A\,z(k) + 0.98B\,w(k)$ & $A_1 = 0.98A$ \\
+\bottomrule
+\end{tabular}\par\vspace{6pt}
+\raggedright\scriptsize Baseline: $A = \begin{bmatrix} T_F + L & 0 \\ H & T_M \end{bmatrix}$, the fitted $10\times10$ matrix. S0 has no migration and constant use per person.
+\column{0.37\textwidth}
+\keybox{Why efficiency changes the matrix}{Energy is $0.98^k\,(C x + D u)$. With $z(k) = 0.98^k x(k)$ and $w(k) = 0.98^k u$:\\[2pt] $z(k+1) = 0.98A\,z(k) + 0.98B\,w(k)$.}
+\vspace{4pt}
+\keybox{Why migration does not}{$u$ enters through $B$, not through the state matrix. Stability depends on the state matrix only.}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Step 3. Characteristic polynomial $p_A(z) = \det(zI - A)$}
+\framesubtitle{Degree 10, but the block structure splits it into small factors}
 \begin{columns}[T, onlytextwidth]
 \column{0.47\textwidth}
-\colhead{1. Use the block structure}
+\colhead{Split by blocks}
 {\small Men give no births, so the top right block of $A$ is zero:}
 \vspace{-4pt}
 {\small\[
-\chi_A(\lambda) = \det(\lambda I - A_F)\cdot\det(\lambda I - A_M)
-\]}
-\column{0.49\textwidth}
-\colhead{2. Split again inside each block}
-{\small $A_M$ is lower triangular, so its roots are its diagonal entries. Women 50--64 and 65+ give no births, so $A_F$ splits into the birth loop (ages 0--49) and two diagonal entries.}
-\end{columns}
-\vspace{4pt}
-\colhead{3. Solve the birth-loop cubic}
-\vspace{-6pt}
-{\small\[
-\chi_{\text{loop}}(\lambda) = \CubicPoly = 0
+p_A(z) = \det(zI - A_F)\cdot\det(zI - A_M)
 \]}
 \vspace{-4pt}
-\colhead{4. All ten roots}
-\centering\scriptsize
-\renewcommand{\arraystretch}{1.1}
-\input{tab_roots.tex}\par\vspace{2pt}
-\raggedright\src{Expanding $\chi_A$ to degree 10 and solving it numerically is ill-conditioned: the computed roots are off by up to \NaiveRootErr.}
+{\small $A_M$ is lower triangular. Women 50--64 and 65+ give no births. So:}
+\column{0.49\textwidth}
+\colhead{Alternative matrix $A_1 = 0.98A$}
+{\small Scaling the matrix scales every root:}
+\vspace{-4pt}
+{\small\[
+p_{A_1}(z) = 0.98^{10}\,p_A\!\left(\tfrac{z}{0.98}\right)
+\]}
+\end{columns}
+\vspace{2pt}
+{\small\[
+p_A(z) = \underbrace{\big(\CubicPoly\big)}_{\text{birth loop, women 0--49}}\,(z - \DiagFfour)(z - \DiagFfive)\prod_{i=1}^{5}\big(z - a^M_{ii}\big)
+\]
+\[
+\text{birth loop of } A_1:\quad \CubicPolyEff
+\]}
+\vfill
+\src{Expanding $p_A(z)$ to degree 10 and solving it numerically is ill-conditioned: the computed roots are off by up to \NaiveRootErr. The factored form avoids this.}
 \end{frame}
 
-\begin{frame}{All roots lie inside the unit circle: asymptotically stable}
+\begin{frame}{Steps 4--5. Roots and their absolute values}
+\framesubtitle{Seven roots are diagonal entries of $A$; the cubic gives the other three. $A_1$ has the same roots times 0.98.}
+\centering\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\input{tab_poles.tex}\par\vspace{6pt}
+\raggedright\small Largest absolute value: $\LamDom$ for $A$ and $\LamEff$ for $A_1$. Time constant $\tau = -1/\ln|p_1|$: \TauDom\ and \TauEff\ years.
+\end{frame}
+
+\begin{frame}{Step 6. Poles in the complex plane}
 \label{f:eig}
-\framesubtitle{Discrete time: a mode $\lambda^k v$ dies out when $|\lambda| < 1$. Here $\max_i |\lambda_i| = \LamDom$.}
+\framesubtitle{Poles of $(zI - A)^{-1}$ and $(zI - A_1)^{-1}$ against the unit circle}
 \begin{columns}[c, onlytextwidth]
-\column{0.58\textwidth}
+\column{0.6\textwidth}
 \centering
 \includegraphics[width=\linewidth]{figures/s_eigen.pdf}
-\column{0.39\textwidth}
-\keybox{Asymptotically stable}{All ten roots lie strictly inside the unit circle. Without migration the population decays to zero.}
-\vspace{4pt}
+\column{0.37\textwidth}
 \begin{itemize}\scriptsize
-  \item \textbf{Dominant} $\lambda_1 = \LamDom$, the birth loop: $-\LamLoss\%$ a year, $\tau = -1/\ln\lambda_1 \approx \TauDom$ years
-  \item \textbf{Complex pair}, $|\lambda| = \LamCplxMod$: a damped echo of large and small generations, $\tau \approx \TauCplx$ years
-  \item \textbf{Policy:} the energy modes become $0.98\lambda$ (squares), so $\LamEff$ and $\tau \approx \TauEff$ years. The people do not change, their energy does
+  \item \textbf{Dominant pole} $\LamDom$, from the birth loop: the population loses \LamLoss\% a year
+  \item \textbf{Complex pair}, $|p| = \LamCplxMod$: a damped echo of large and small generations, $\tau \approx \TauCplx$ years
+  \item \textbf{Efficiency} moves every pole towards the origin by the factor 0.98 (squares): faster energy modes
+  \item No pole on or outside the unit circle
 \end{itemize}
 \end{columns}
 \end{frame}
 
-\begin{frame}{Stable, yet the population grows}
+\begin{frame}{Steps 7--8. Classify stability and interpret}
 \label{f:eq}
-\framesubtitle{Stability is about the free response. A constant input moves the equilibrium away from zero.}
+\framesubtitle{All $|p_i| < 1$: every scenario is asymptotically stable. The input sets where it converges.}
+\centering\scriptsize
+\renewcommand{\arraystretch}{1.25}
+\input{tab_scen_class.tex}\par\vspace{5pt}
+\raggedright
 \begin{columns}[c, onlytextwidth]
-\column{0.5\textwidth}
+\column{0.44\textwidth}
 \centering
-\includegraphics[width=\linewidth]{figures/s_longrun.pdf}
-\column{0.46\textwidth}
-\[
-x^* = (I - A)^{-1} B\,u, \qquad E^* = C x^* + D u
-\]
-\begin{itemize}\small
-  \item $x^*$: \PopEq\ million people, $E^* = \EEq$ Mtoe
-  \item We start far below $x^*$, so the population rises
-  \item It takes centuries ($\tau \approx \TauDom$ years): a mathematical value, not a forecast
+\includegraphics[height=3.2cm]{figures/s_scen_longrun.pdf}
+\column{0.53\textwidth}
+\begin{itemize}\scriptsize
+  \item \textbf{S0, S1}: without migration the free response decays. Stable here means the population slowly goes to zero: not good news
+  \item \textbf{S2}: constant migration moves the equilibrium to $x^* = (I-A)^{-1}Bu$, far above today. Reaching it takes centuries
+  \item \textbf{S3}: the input $0.98^k u$ also dies out, so energy goes to zero, on paper only
+  \item The simulations (plot) agree with the classification
 \end{itemize}
-\vspace{4pt}
-\keybox{What ``stable'' means here}{Without migration the population slowly goes to zero. A mathematical property, not good news.}
 \end{columns}
 \end{frame}
 
@@ -592,24 +588,30 @@ Output control. & $\operatorname{rank}[D,\ CR] = 1$: energy can be moved to any 
 
 % ======================================================================= scenarios
 \section{Energy scenarios}
-\begin{frame}{Efficiency outweighs demography: 186 vs 149 Mtoe in 2036}
+\begin{frame}{Four scenarios: efficiency matters more than migration}
 \label{f:energy}
-\framesubtitle{Same population path in both scenarios. Scenario 2: $E_2(k) = 0.98^{k} E_1(k)$, with $k = 0$ in 2025.}
+\framesubtitle{Two population paths (with and without migration), each with constant use or $-2\%$ a year per person}
 \begin{columns}[c, onlytextwidth]
-\column{0.59\textwidth}
+\column{0.58\textwidth}
 \centering
 \includegraphics[width=\linewidth]{figures/s_energy.pdf}
-\column{0.38\textwidth}
-\colhead{Constant use per person}
-\stat[accent]{\EconstFirst\ $\rightarrow$ \EconstLast}{Mtoe, 2027 $\rightarrow$ 2036: population growth only}\par\vspace{6pt}
-\colhead{$-2\%$ per person per year}
-\stat[teal]{\EeffFirst\ $\rightarrow$ \EeffLast}{Mtoe, 2027 $\rightarrow$ 2036}\par\vspace{6pt}
-\keybox{2027--2036 in total}{\TotConst\ vs \TotEff\ Mtoe: a saving of \Saving\ Mtoe (\SavingPct\%)}
+\column{0.39\textwidth}
+\colhead{Energy in 2036 (Mtoe)}
+\begin{columns}[T, onlytextwidth]
+\column{0.5\linewidth}
+\stat[accent]{\EsZeroLast}{S0: no migration, constant use}\par\vspace{2pt}
+\stat[accent]{\EconstLast}{S2: migration, constant use}
+\column{0.5\linewidth}
+\stat[teal]{\EsOneLast}{S1: no migration, $-2\%$ a year}\par\vspace{2pt}
+\stat[teal]{\EeffLast}{S3: migration, $-2\%$ a year}
+\end{columns}
+\vspace{4pt}
+\keybox{Efficiency saving 2027--2036}{With migration (S2 to S3): \Saving\ Mtoe (\SavingPct\%). Without migration (S0 to S1): \SavingNM\ Mtoe (\SavingNMPct\%).}
 \end{columns}
 \end{frame}
 
 \begin{frame}{Is $-2\%$ per person per year realistic?}
-\framesubtitle{Observed final energy per person in Germany, and the two scenario paths}
+\framesubtitle{Observed final energy per person in Germany, and the two paths used by the scenarios}
 \begin{columns}[c, onlytextwidth]
 \column{0.52\textwidth}
 \centering
@@ -618,12 +620,10 @@ Output control. & $\operatorname{rank}[D,\ CR] = 1$: energy can be moved to any 
 \begin{itemize}\small
   \item 2018--2025: $-\GrowthEighteen\%$ a year, close to 2\%. But 2010--2025: only $-\GrowthTen\%$
   \item Part of the recent fall came from the 2022 energy crisis and weak industry, not from policy
-  \item With the policy, use in 2036 is \EpcLast\ kgoe per person ($-\EpcCut\%$)
+  \item With the policy (S1, S3), use in 2036 is \EpcLast\ kgoe per person ($-\EpcCut\%$)
 \end{itemize}
 \vspace{4pt}
-\keybox{In state-space form}{With $z(k) = 0.98^k x(k)$ and $w(k) = 0.98^k u(k)$:\\[2pt]
-\hspace*{1em}$z(k+1) = 0.98A\,z(k) + 0.98B\,w(k)$\\[2pt]
-Every energy mode is scaled by 0.98.}
+\keybox{Possible, but ambitious}{2\% a year needs the 2018--2025 pace for eleven more years, without the help of a crisis.}
 \end{columns}
 \end{frame}
 
@@ -634,12 +634,12 @@ Every energy mode is scaled by 0.98.}
 \column{0.52\textwidth}
 \centering
 \includegraphics[width=\linewidth]{figures/s_sensitivity.pdf}\par
-\src{Solid box: scenario 2. Dashed box: scenario 1.}
+\src{The four boxes are the scenarios S0 to S3.}
 \column{0.44\textwidth}
 \colhead{Migration, constant use}
-{\small No migration: \SensZero. Half: \SensHalf. $1.5\times$: \SensHigh. Mean without 2022: \EnoWar.}\par\vspace{7pt}
-\colhead{Efficiency, baseline migration}
-{\small $-1\%$ a year: \SensOne. $-2\%$: \EeffLast. $-3\%$: \SensThree.}\par\vspace{8pt}
+{\small No migration (S0): \SensZero. Half: \SensHalf. Mean (S2): \EconstLast. $1.5\times$: \SensHigh. Mean without 2022: \EnoWar.}\par\vspace{7pt}
+\colhead{Efficiency, with migration}
+{\small $-1\%$ a year: \SensOne. $-2\%$ (S3): \EeffLast. $-3\%$: \SensThree.}\par\vspace{8pt}
 \keybox{Reading}{Energy is linear in $u$, so migration shifts the result by a fixed amount. The cut compounds over eleven years.}
 \end{columns}
 \end{frame}
@@ -648,21 +648,21 @@ Every energy mode is scaled by 0.98.}
 \section{Sustainability}
 \begin{frame}{Efficiency can turn growth into absolute decoupling}
 \label{f:sust}
-\framesubtitle{Energy falls while the population grows}
+\framesubtitle{In S3 energy falls while the population grows}
 \begin{columns}[T, onlytextwidth]
 \column{0.31\textwidth}
-\stat[orange]{$\PopEffect$ Mtoe}{population effect, 2025 $\rightarrow$ 2036, constant use}
+\stat[orange]{$\MigEffect$ Mtoe}{migration effect in 2036 (S2 vs S0)}
 \column{0.31\textwidth}
-\stat[teal]{$\PolicyEffect$ Mtoe}{policy effect in 2036, \EffRatio\ times the population effect}
+\stat[teal]{$\PolicyEffect$ Mtoe}{efficiency effect in 2036 (S3 vs S2), \EffMigRatio\ times the migration effect}
 \column{0.32\textwidth}
-\stat[navy]{\Rhold\% a year}{the cut that would only hold energy at the 2025 level}
+\stat[navy]{\Rhold\% a year}{the cut that would only hold S2 at the 2025 level}
 \end{columns}
 \vspace{10pt}
 \begin{columns}[T, onlytextwidth]
 \column{0.48\textwidth}
 \colhead{Implications}
 \begin{itemize}\scriptsize
-  \item Use per person, not demography, decides the trajectory
+  \item Use per person, not demography, decides the trajectory: both efficiency scenarios end below both constant-use ones
   \item 2\% a year goes far beyond offsetting growth, but it needs the 2018--2025 pace for eleven more years
   \item Migration cannot steer the age structure (rank 8, not positively reachable): policy has to act on use per person
 \end{itemize}
@@ -684,15 +684,15 @@ Every energy mode is scaled by 0.98.}
 \column{0.31\textwidth}
 {\color{accent}\fontsize{15}{17}\selectfont\bfseries 01}\par\vspace{2pt}
 \colhead{Natural dynamics}
-{\small Asymptotically stable ($\lambda_1 = \LamDom$). Without migration Germany shrinks to \PopNat\ M by 2036.}
+{\small Asymptotically stable ($\lambda_1 = \LamDom$) in all four scenarios. Without migration Germany shrinks to \PopNat\ M by 2036.}
 \column{0.31\textwidth}
 {\color{accent}\fontsize{15}{17}\selectfont\bfseries 02}\par\vspace{2pt}
 \colhead{Migration}
-{\small A forced response of +\PopForced\ M by 2036, and the most uncertain input (2022, census break).}
+{\small Adds \PopForced\ M people and $\MigEffect$ Mtoe by 2036, and moves the equilibrium. It is the most uncertain input.}
 \column{0.31\textwidth}
 {\color{accent}\fontsize{15}{17}\selectfont\bfseries 03}\par\vspace{2pt}
 \colhead{Efficiency}
-{\small $-2\%$ a year saves \Saving\ Mtoe (\SavingPct\%) and turns rising energy into falling energy.}
+{\small $-2\%$ a year saves \Saving\ Mtoe with migration and \SavingNM\ without, and speeds up the energy modes ($\tau$: \TauDom\ to \TauEff\ years).}
 \end{columns}
 \vfill
 \begin{columns}[T, onlytextwidth]
@@ -713,9 +713,13 @@ Every energy mode is scaled by 0.98.}
   \node[anchor=west, text=sky, font=\Large] at ($(current page.west)+(0.9,-0.1)$) {Questions are welcome};
   \node[anchor=south west, text=white, font=\small, align=left] at ($(current page.south west)+(0.9,0.7)$)
     {\textbf{\speakerA\ \textperiodcentered\ \speakerB}\\[2pt]{\color{sky}\course\ \textperiodcentered\ \talkdate}};
-  \node[anchor=east, text=white, font=\small, align=right] at ($(current page.east)+(-0.9,0.3)$)
-    {\fontsize{22}{24}\selectfont\bfseries\color{sky}\EconstLast\ \textrightarrow\ \EeffLast\\[4pt]
-     \normalsize Mtoe in 2036, constant use vs $-2\%$ a year};
+  \node[anchor=east, text=white, font=\small, align=left] at ($(current page.east)+(-0.9,0.25)$)
+    {\renewcommand{\arraystretch}{1.3}\begin{tabular}{@{}l r r@{}}
+      \multicolumn{3}{@{}l}{\color{sky}Energy in 2036, Mtoe} \\[2pt]
+      & \color{sky}constant & \color{sky}$-2\%$/yr \\
+      no migration & \textbf{\EsZeroLast} & \textbf{\EsOneLast} \\
+      migration & \textbf{\EconstLast} & \textbf{\EeffLast} \\
+    \end{tabular}};
 \end{tikzpicture}
 \end{frame}
 }
@@ -741,7 +745,7 @@ Every energy mode is scaled by 0.98.}
 \raggedright\small The complex pair has a period $2\pi/\theta \approx \PeriodCplx$ years but $\tau \approx \TauCplx$ years: it fades long before a cycle is visible.
 \end{frame}
 
-\begin{frame}{Yearly energy in both scenarios}
+\begin{frame}{Yearly energy in the four scenarios}
 \framesubtitle{Mtoe. Each value is computed at full precision and then rounded, so columns may not add up exactly.}
 \centering\scriptsize
 \renewcommand{\arraystretch}{1.1}
@@ -757,7 +761,7 @@ Every energy mode is scaled by 0.98.}
 \end{frame}
 
 \begin{frame}{Migration slows ageing}
-\framesubtitle{Age structure under the baseline scenario}
+\framesubtitle{Age structure with migration (S2, S3)}
 \centering
 \includegraphics[width=0.9\textwidth]{figures/s_ageing.pdf}\par\vspace{4pt}
 \small Share aged 65+ in 2036: \ShareOldMig\% with migration, \ShareOldNat\% without (\ShareOldNow\% in 2025).
